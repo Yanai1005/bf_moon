@@ -1,0 +1,7 @@
+// import {
+//   "username/bf_moon" @lib,
+// }
+
+options(
+  "is-main": true,
+)
