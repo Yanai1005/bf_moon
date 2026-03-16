@@ -1,6 +1,6 @@
-// import {
-//   "username/bf_moon" @lib,
-// }
+import {
+  "username/bf_moon" @bf_moon,
+}
 
 options(
   "is-main": true,
