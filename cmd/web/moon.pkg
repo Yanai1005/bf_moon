@@ -1,0 +1,11 @@
+import {
+  "username/bf_moon" @bf_moon,
+}
+
+options(
+  "is-main": true,
+  targets: {
+    "register_compile_js.mbt": [ "js" ],
+    "register_compile_wasm.mbt": [ "wasm", "wasm-gc" ],
+  },
+)
