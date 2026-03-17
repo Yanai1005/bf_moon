@@ -112,3 +112,14 @@ pub fn compile(input : String) -> String {
   }
   buf.to_string()
 }
+///|
+pub fn compile_last_char(word : String) -> String {
+  if word.is_empty() {
+    return ""
+  }
+  let mut last_char = ' '
+  for c in word {
+    last_char = c
+  }
+  compile(String::make(1, last_char))
+}

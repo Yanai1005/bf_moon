@@ -19,3 +19,20 @@ test "japanese あ" {
   let result = @bf_moon.compile("あ")
   assert_true(result.length() > 0 && result.length() < 100)
 }
+
+///|
+test "compile_last_char: りんご の末尾 ご" {
+  let result = @bf_moon.compile_last_char("りんご")
+  // compile("ご") と同一であること
+  assert_eq(result, @bf_moon.compile("ご"))
+}
+
+///|
+test "compile_last_char: 空文字列" {
+  assert_eq(@bf_moon.compile_last_char(""), "")
+}
+
+///|
+test "compile_last_char: 1文字" {
+  assert_eq(@bf_moon.compile_last_char("あ"), @bf_moon.compile("あ"))
+}
