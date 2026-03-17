@@ -4,6 +4,8 @@ package "username/bf_moon"
 // Values
 pub fn compile(String) -> String
 
+pub fn compile_last_char(String) -> String
+
 // Errors
 
 // Types and methods

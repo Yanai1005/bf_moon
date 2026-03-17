@@ -4,16 +4,18 @@
   },
   "is-main": true,
   "link": {
+    "wasm": {
+      "exports": ["bf_compile", "bf_execute"],
+      "export-memory-name": "memory"
+    },
     "wasm-gc": {
-      "exports": [
-        "compile",
-        "compile_last_char"
-      ]
+      "exports": ["compile", "compile_last_char"]
     },
     "js": {}
   },
   "targets": {
     "register_compile_js.mbt": ["js"],
-    "register_compile_wasm.mbt": ["wasm", "wasm-gc"]
+    "register_compile_wasm.mbt": ["wasm", "wasm-gc"],
+    "web_wasm.mbt": ["wasm"]
   }
 }

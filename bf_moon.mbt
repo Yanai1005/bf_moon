@@ -123,3 +123,69 @@ pub fn compile_last_char(word : String) -> String {
   }
   compile(String::make(1, last_char))
 }
+
+// ── Brainfuck インタープリタ ──────────────────────────────────────────────
+
+///|
+pub fn execute(code : String) -> String {
+  let mem : FixedArray[Int] = FixedArray::make(30000, 0)
+  let code_len = code.length()
+
+  // [ のジャンプ先を事前計算
+  let jumps : FixedArray[Int] = FixedArray::make(code_len, -1)
+  let stack : Array[Int] = Array::new()
+  for i in 0..<code_len {
+    let c = code.unsafe_charcode_at(i)
+    if c == 91 {
+      // '['
+      stack.push(i)
+    } else if c == 93 {
+      // ']'
+      match stack.pop() {
+        Some(open) => {
+          jumps[open] = i
+          jumps[i] = open
+        }
+        None => ()
+      }
+    }
+  }
+
+  let out = StringBuilder::new()
+  let mut ptr = 0
+  let mut ip = 0
+  let max_steps = 1000000
+  let mut steps = 0
+  while ip < code_len && steps < max_steps {
+    let c = code.unsafe_charcode_at(ip)
+    if c == 43 {
+      // '+'
+      mem[ptr] = (mem[ptr] + 1) % 256
+    } else if c == 45 {
+      // '-'
+      mem[ptr] = (mem[ptr] + 255) % 256
+    } else if c == 62 {
+      // '>'
+      ptr = (ptr + 1) % 30000
+    } else if c == 60 {
+      // '<'
+      ptr = (ptr + 29999) % 30000
+    } else if c == 46 {
+      // '.'
+      out.write_char(Char::from_int(mem[ptr]))
+    } else if c == 91 {
+      // '['
+      if mem[ptr] == 0 {
+        ip = jumps[ip]
+      }
+    } else if c == 93 {
+      // ']'
+      if mem[ptr] != 0 {
+        ip = jumps[ip]
+      }
+    }
+    ip += 1
+    steps += 1
+  }
+  out.to_string()
+}
